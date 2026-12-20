@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "capabilities": {
+    "storage": { "enabled": true },
+    "leaderboard": { "enabled": true, "boards": ["nine_leaps"] }
+  }
+}

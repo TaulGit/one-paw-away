@@ -1,0 +1,6 @@
+dist/
+node_modules/
+src/levels.js
+art/
+.audit/
+package-lock.json

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#07182c">
+  <title>就差一爪</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/brush.woff2" crossorigin>
+  <link rel="stylesheet" href="./src/style.css">
+  <script async id="gameSDK" src="https://sy.163.com/api/developer/game-sdk/v2/sdk.iife.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div id="world">
+    <div id="backdrop" aria-hidden="true"></div>
+    <main id="menu" aria-label="就差一爪 主菜单">
+      <h1 class="sr">就差一爪</h1>
+      <picture>
+        <source media="(min-aspect-ratio: 11/10)" srcset="./assets/wide.webp">
+        <img class="poster" src="./assets/home.webp" alt="系着红围巾的小白猫正扑向月牙上的黑猫，两只爪只差一点点">
+      </picture>
+      <div class="dock">
+        <div id="invite"></div>
+        <button class="gold main-button" data-act="start" id="start" disabled>
+          <span class="seal"></span><span class="start-label">拾起星光</span><span class="go"></span>
+        </button>
+        <nav id="nav" aria-label="模式与收集"></nav>
+      </div>
+      <div id="menu-tools"></div>
+    </main>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <section id="game" aria-label="追月" hidden>
+      <header id="hud"></header>
+      <div class="surface">
+        <canvas id="field" width="840" height="1200" aria-label="滑动瞄准，松手发射。途中再次按住能定格并转向。也可用左右方向键和空格。" tabindex="0"></canvas>
+        <div class="call" id="call" aria-live="polite"></div>
+      </div>
+      <footer id="controls"></footer>
+    </section>
+  </div>
+  <div id="overlay" hidden>
+    <section id="page" role="dialog" aria-modal="true" aria-label="游戏" tabindex="-1"></section>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 后再开始追月。</noscript>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+.audit/
+*.log
+*.tmp
+.env*
+.star-letter/
+.DS_Store
+Thumbs.db
+*.local.*
+*.zip
+coverage/
