@@ -38,7 +38,7 @@
 
 ## 本地运行
 
-建议使用 Node.js 24.15 或更新的 Node.js 24 版本，项目提交了 npm 锁文件。使用 `npm ci` 安装开发工具，浏览器运行时无需游戏引擎或框架。
+建议使用 Node.js 24.15 或更新的 Node.js 24 版本，项目提交了 npm 锁文件。仓库固定文本换行为 LF，避免 Windows 自动转换换行后与平台的文件校验不一致。使用 `npm ci` 安装开发工具，浏览器运行时无需游戏引擎或框架。
 
 ```sh
 npm ci
@@ -109,7 +109,7 @@ npm run draft:check
 
 游戏美术按原创角色和分镜使用 OpenAI 图像生成工具制作。原始 PNG、提示与参考图关系见 [art/prompts.json](art/prompts.json)。原图可以直接编辑，替换图集后执行 `npm run art` 生成 WebP、图标与封面。如果格子位置改变，先调整 `tools/atlas.mjs` 的切片坐标。音乐、音效和粒子由项目代码实时生成。
 
-标题及部分标签使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的字形，遵循 [SIL OFL 1.1](art/font/OFL.txt)。已提交可运行的 WOFF2 字体子集。修改中文后可用 Python 3 重新生成。
+标题及部分标签使用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 的字形，遵循 [SIL OFL 1.1](art/font/OFL.txt)。已提交可运行的 WOFF2 字体子集。制作脚本默认沿用本版字体时间戳，便于同版本重复构建。修改中文后可用 Python 3 重新生成。
 
 ```sh
 python -m pip install -r tools/font-requirements.txt
