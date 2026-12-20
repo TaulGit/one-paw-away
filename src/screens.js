@@ -30,7 +30,7 @@ export const helpCopy = {
   about:
     '你是白猫阿团。黑猫小满被许愿灯带到了月牙上。越过灯河、竹海和云阙，在天亮前牵住它的爪。碰到月牙就算过关，途中摘下的星星能解锁飞行尾迹。四幕共 32 关，另有 4 关轻爪试炼和每日九跳挑战。',
   controls:
-    '点「开始追月」。在屏幕任意空白处朝要飞的方向滑动，松手起跳。飞行中再按住一次即可定格，换个方向滑动并松手再扑。只差一爪时，赶紧轻点屏幕伸爪。碰到月牙过关，失败后可立即重试。电脑也可用左右方向键瞄准、空格发射或定格，R 重试，Esc 暂停。',
+    '点「开始追月」。在屏幕任意空白处朝要飞的方向滑动，松手起跳。飞行中再按住一次即可定格，换个方向滑动并松手再扑。只差一爪时，赶紧轻点屏幕伸爪。碰到月牙过关，失败后可立即重试。电脑也可用左右方向键瞄准、空格发射或定格，R 重试，Esc 暂停。点首页问号可先练习伸爪。',
 }
 export function helpPage() {
   const instruction = (img, title, body) =>
@@ -39,7 +39,14 @@ export function helpPage() {
     heading('就差一爪', '关于游戏') +
     '<p>' +
     helpCopy.about +
-    '</p><h3>操作说明</h3>' +
+    '</p>' +
+    action(
+      'drill',
+      '<span>试试伸爪<small>三次短练习 · 不计分</small></span>' + icon('right'),
+      'paw',
+      'drill-entry'
+    ) +
+    '<h3>操作说明</h3>' +
     instruction(
       pic('leap'),
       '向前划，松手跳',
@@ -64,6 +71,23 @@ export function helpPage() {
     hr +
     '<p class="muted">键盘用 ← → 调角度，按住 Shift 微调。空格发射、定格或伸爪，R 重试，Esc 暂停。每日九跳没有引路和重试。</p>' +
     gold('dismiss', '知道啦', 'paw')
+  )
+}
+export function drillPage() {
+  return (
+    '<div class="drill">' +
+    '<div class="drill-head">' +
+    tag('轻爪练习') +
+    '<h2 id="drill-title">试试伸爪</h2>' +
+    '<div id="drill-progress"></div></div>' +
+    '<button type="button" data-act="drillTap" class="drill-pad" aria-labelledby="drill-tip drill-button">' +
+    '<span class="drill-sky"><canvas id="drill-view" width="630" height="900" aria-hidden="true"></canvas></span>' +
+    '<span class="drill-caption" role="status" aria-live="polite">' +
+    '<span id="drill-tip"></span><span class="gold" id="drill-button"></span></span></button>' +
+    '<div class="drill-links">' +
+    link('dismiss', '返回说明', 'book') +
+    link('drillAgain', '从头练习', 'replay') +
+    '</div></div>'
   )
 }
 const toggleNames = [

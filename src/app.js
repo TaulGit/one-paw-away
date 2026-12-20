@@ -7,6 +7,7 @@ import { earned, nextStage, record, dailyBest, chapterDone } from './progress.js
 import { levels, quietLevels } from './levels.js'
 import { clamp, degrees, starsCount } from './physics.js'
 import { icon, round, action, pad } from './icons.js'
+import { ReachDrill } from './drill.js'
 import { header, tips, historyLine, recordNotice } from './hud.js'
 import * as pages from './screens.js'
 
@@ -65,11 +66,26 @@ export class Game {
     document.addEventListener('click', (e) => {
       const btn = topButton(e.target)
       if (!btn || btn.disabled || !btn.dataset.act) return
+      if (btn.dataset.act === 'drillTap' && e.detail > 0) return
       this.score.open()
       this.score.event('click')
       void this.act(btn.dataset.act)
     })
-    document.addEventListener('pointerdown', () => this.score.open(), { passive: true })
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        this.score.open()
+        if (
+          this.modal?.drill &&
+          e.isPrimary &&
+          e.button === 0 &&
+          topButton(e.target)?.dataset.act === 'drillTap'
+        ) {
+          void this.act('drillTap')
+        }
+      },
+      { passive: true }
+    )
     stage.addEventListener('pointerdown', (e) => this.down(e))
     stage.addEventListener('pointermove', (e) => this.drag(e))
     stage.addEventListener('pointerup', (e) => this.up(e))
@@ -184,6 +200,9 @@ export class Game {
     this.t += dt
     const f = this.flight,
       s = this.profile.settings
+    if (this.modal?.drill && !document.hidden) {
+      this.modal.drill.update(dt, this.reduced ? { ...s, reduced: true } : s)
+    }
     if (this.lastSky < 0 || (!this.reduced && this.t - this.lastSky >= 1 / 30 && !this.modal)) {
       this.lastSky = this.t
       paintSky(this.sky, this.width, this.height, this.t, f ? 'game' : 'home', this.reduced)
@@ -396,6 +415,7 @@ export class Game {
       book: () => pages.bookPage(p),
       settings: () => pages.settingsPage(api),
       help: pages.helpPage,
+      drill: pages.drillPage,
       daily: () => pages.dailyPage(p, api.loggedIn),
       ranks: () => pages.leaderboardPage(m.result),
       share: () => pages.sharePage(m.result),
@@ -422,6 +442,8 @@ export class Game {
     el.innerHTML =
       (closable ? '<div class="quit">' + round('dismiss', '返回', 'close') + '</div>' : '') +
       pagesByName[m.name]()
+    el.classList.toggle('in-drill', m.name === 'drill')
+    if (m.name === 'drill') m.drill = new ReachDrill(el, this.paint.im, this.score)
     el.setAttribute('aria-label', el.querySelector('h2')?.textContent || '就差一爪')
     el.scrollTop = restoreScroll ? y : 0
     el.focus({ preventScroll: true })
@@ -461,6 +483,16 @@ export class Game {
       }
       case 'pause':
         if (f && !f.p.end) this.open('pause')
+        break
+      case 'drill':
+        if (this.canPlay) this.open('drill')
+        else this.toast('正在准备画面')
+        break
+      case 'drillTap':
+        if (m?.drill?.tap()) this.dismiss()
+        break
+      case 'drillAgain':
+        m?.drill?.start(0)
         break
       case 'dismiss':
         this.dismiss()
@@ -629,6 +661,15 @@ export class Game {
     this.score.open()
     const code = e.code
     if (this.modal) {
+      if (
+        this.modal.drill &&
+        keyForStart(code) &&
+        (!topButton(e.target) || topButton(e.target).dataset.act === 'drillTap')
+      ) {
+        e.preventDefault()
+        if (!e.repeat) void this.act('drillTap')
+        return
+      }
       if (code === 'Escape') {
         e.preventDefault()
         this.dismiss()

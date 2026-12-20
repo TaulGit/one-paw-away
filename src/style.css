@@ -1550,3 +1550,167 @@ img {
     gap: 3px;
   }
 }
+
+/* The lesson owns a smaller sky. A paused story or daily run stays intact behind it. */
+.drill-entry {
+  width: 100%;
+  margin-top: 11px;
+  gap: 14px;
+  border: 1px solid #84eed676;
+  background: linear-gradient(114deg, #145065, #153451);
+  border-radius: 18px;
+  padding: 10px 18px;
+  text-align: left;
+  color: #ffdf92;
+  font: 23px var(--brush);
+}
+.drill-entry > .ic:first-child {
+  width: 32px;
+  height: 32px;
+  color: #ffde86;
+  transform: rotate(-12deg);
+}
+.drill-entry > .ic:last-child {
+  margin-left: auto;
+  width: 19px;
+  color: var(--blue);
+}
+.drill-entry small {
+  font:
+    13px/1.6 system-ui,
+    sans-serif;
+  display: block;
+  color: #cee4ea;
+}
+#page.in-drill {
+  padding: 18px 17px 12px;
+  width: min(390px, 100%);
+}
+#page.in-drill h2 {
+  font-size: clamp(26px, 7vw, 32px);
+  margin: 3px 0 0;
+}
+#drill-progress {
+  margin: 6px 0 10px;
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  color: #435b6d;
+}
+#drill-progress .ic {
+  height: 18px;
+  width: 18px;
+}
+#drill-progress .active {
+  color: var(--blue);
+}
+#drill-progress .done {
+  color: var(--gold);
+}
+.drill-pad {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  touch-action: none;
+  border-radius: 16px;
+}
+.drill-pad:focus-visible .drill-sky {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.drill-pad:not([disabled]):active {
+  transform: none;
+  filter: none;
+}
+.drill-sky {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c1e8ff4a;
+  width: 100%;
+  border-radius: 17px;
+  background:
+    linear-gradient(180deg, #04233910, #03152842),
+    url('../assets/sky0.webp') center 63% / cover;
+  overflow: hidden;
+}
+#drill-view {
+  width: min(99%, calc((var(--vh) - var(--safe-top) - var(--safe-bottom) - 310px) * 0.7), 276px);
+  min-width: 127px;
+  height: auto;
+  display: block;
+}
+.drill-caption {
+  width: 100%;
+  padding-top: 10px;
+}
+#drill-tip {
+  display: block;
+  color: #d3e2ed;
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+  white-space: normal;
+}
+#page #drill-button {
+  font-size: 23px;
+  margin-top: 8px;
+  min-height: 47px;
+}
+.drill-pad[data-phase='fly'] #drill-button {
+  filter: grayscale(0.77);
+  opacity: 0.78;
+}
+.drill-pad[data-phase='reach'] .drill-sky {
+  border-color: var(--gold);
+  box-shadow: 0 0 17px #ffc55930;
+}
+.drill-links {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 15px;
+}
+@media (min-width: 510px) and (max-height: 555px) {
+  #page.in-drill {
+    width: min(100%, 574px);
+    padding: 12px;
+  }
+  .drill {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .drill-pad {
+    display: contents;
+  }
+  .drill-head,
+  .drill-caption,
+  .drill-links {
+    grid-column: 2;
+  }
+  .drill-sky {
+    grid-row: 1 / 4;
+    grid-column: 1;
+  }
+  .drill-caption {
+    padding: 0;
+    text-align: center;
+  }
+  .drill-head {
+    margin-top: 15px;
+  }
+  .drill-links {
+    margin-top: 8px;
+    gap: 14px;
+  }
+  #drill-view {
+    width: min(100%, calc((var(--vh) - 64px) * 0.7), 224px);
+  }
+  #drill-tip {
+    font-size: 13px;
+  }
+}

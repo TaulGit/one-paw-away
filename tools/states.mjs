@@ -32,6 +32,18 @@ try {
   theme.textContent = '*,*:after,*:before{animation:none!important;transition:none!important}'
   document.head.appendChild(theme)
   game.platform.state = 'guest'
+  if (['lesson', 'lessonWait', 'lessonWin', 'lessonMiss'].includes(scene)) {
+    game.open('help')
+    game.open('drill')
+    const d = game.modal.drill
+    if (scene === 'lessonMiss') d.start(2)
+    if (scene === 'lesson') d.update(0.84, game.profile.settings)
+    else {
+      for (let i = 0; i < 260 && d.flight.phase === 'fly'; i++) d.update(1 / 120, game.profile.settings)
+      if (scene === 'lessonWin') d.tap()
+      d.update(scene === 'lessonMiss' ? 0.81 : 0.34, game.profile.settings)
+    }
+  }
   if (scene === 'album') {
     for (const level of levels.slice(0, 16)) {
       const f = new Flight(level)
