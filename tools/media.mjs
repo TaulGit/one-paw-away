@@ -14,7 +14,7 @@ check(['local', 'prepare', 'draft'].includes(mode), 'Use local, prepare or draft
 const manifest = 'star-letter.json'
 const before = await readFile(manifest, 'utf8')
 const config = JSON.parse(before)
-const ordered = ['trailer.mp4', '01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg']
+const ordered = ['trailer.mp4', '01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', 'challenge.mp4']
 const kind = (file) => (file.endsWith('.mp4') ? 'video' : 'image')
 const cli = (...args) => {
   const res = spawnSync('star-letter', args, { encoding: 'utf8', windowsHide: true, timeout: 90000 })
@@ -37,7 +37,7 @@ async function artwork(path, format, width, height, limit) {
   console.log(path, width + '×' + height, bytes.length + ' bytes')
 }
 
-async function trailer(file) {
+async function trailer(file, size = '1024x556') {
   const bytes = await readFile(file)
   check(bytes.length <= 100000000, 'Video exceeds 100 MB')
   check(bytes.indexOf('moov') >= 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), 'Missing MP4 fast start')
@@ -71,7 +71,7 @@ async function trailer(file) {
   )
   check(status === 0 && stdout.includes('progress=end'), 'Could not decode all video and audio')
   check(
-    /Video: h264.*yuv420p.*1024x556.*30 fps/.test(stderr) && /Audio: aac/.test(stderr),
+    new RegExp('Video: h264.*yuv420p.*' + size + '.*30 fps').test(stderr) && /Audio: aac/.test(stderr),
     'Invalid stream format'
   )
   const value = (key) =>
@@ -92,7 +92,7 @@ async function trailer(file) {
   check(db > -50 && db < 0, 'Check audio volume')
   console.log(
     file,
-    '1024×556 H.264/AAC',
+    size + ' H.264/AAC',
     frames + ' frames',
     seconds + 's',
     db + ' dB',
@@ -101,6 +101,7 @@ async function trailer(file) {
 }
 
 check(ordered.length <= 8, 'Too many items')
+if (process.argv.includes('--portrait')) await trailer('release/就差一爪-轻爪试炼-竖版.mp4', '1080x1920')
 await artwork(config.entryIcon, 'png', 480, 480, 1048576)
 await artwork(config.cover, 'jpeg', 1600, 900, 5000000)
 for (const file of ordered) {

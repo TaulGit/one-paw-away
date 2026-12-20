@@ -16,7 +16,10 @@
     "proof": "node tools/proof.mjs",
     "offline": "node tools/offline.mjs",
     "boards": "node tools/boards.mjs",
-    "promo": "node tools/promo.mjs && node tools/gallery.mjs && npm run promo:check",
+    "promo": "node tools/promo.mjs && node tools/gallery.mjs && node tools/film/render.mjs && npm run promo:check",
+    "promo:portrait": "node tools/film/render.mjs --portrait",
+    "promo:proof": "node tools/film/proof.mjs",
+    "promo:kit": "node tools/media.mjs local --portrait && node tools/sheet.mjs && python tools/press.py",
     "promo:check": "node tools/media.mjs local",
     "promo:prepare": "node tools/media.mjs prepare",
     "draft:check": "node tools/media.mjs draft"

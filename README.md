@@ -122,7 +122,9 @@ npm run build
 
 ## 详情页宣传素材
 
-首位是 [21.8 秒玩法短片](promo/trailer.mp4)。接下来依次展示 [转向](promo/01.jpg)、[云鼓](promo/02.jpg)、[传送](promo/03.jpg)、[轻爪](promo/04.jpg)、[手札](promo/05.jpg)和[每日九跳](promo/06.jpg)。[封面](platform/cover.jpg)和[图标](platform/icon.png)单独提供。游戏只加载 `dist/` 内的资源，宣传片不占玩家启动流量。
+首位是 [21.8 秒玩法短片](promo/trailer.mp4)。接下来依次展示 [转向](promo/01.jpg)、[云鼓](promo/02.jpg)、[传送](promo/03.jpg)、[轻爪](promo/04.jpg)、[手札](promo/05.jpg)和[每日九跳](promo/06.jpg)，最后是 [23 秒轻爪挑战片](promo/challenge.mp4)。[封面](platform/cover.jpg)和[图标](platform/icon.png)单独提供。游戏只加载 `dist/` 内的资源，宣传片不占玩家启动流量。
+
+![按神游展示顺序排列的宣传图和两段视频的画面](docs/promo.jpg)
 
 在项目根目录运行以下命令。需要 Node、Python 3 和 Chrome 或 Chromium。非标准安装路径可设置 `CHROME_PATH`。如果已通过 `FFMPEG` 指定支持 H.264 和 AAC 的可执行文件，可以跳过 Python 依赖安装。
 
@@ -130,10 +132,14 @@ npm run build
 npm ci
 python -m pip install imageio-ffmpeg==0.6.0
 npm run promo
+npm run promo:portrait
+npm run promo:kit
 ```
 
 - `tools/promo.mjs` 用游戏的 `Flight` 和 `Painter` 按关卡的参考操作演示四次通关，生成短片、配乐和前四张宣传图。
 - `tools/gallery.mjs` 使用本机临时页面和 `tools/states.mjs` 的静态场景，重现前两幕手札、2026 年 12 月 20 日第九跳和结算。成绩由本地物理和计分程序计算，不读写线上玩家信息。
+- `tools/film/` 是第二支短片的可编辑工程。`takes.mjs` 在两关轻爪试炼中依次产生撞醒、超时、伸爪成功和终章通关四个结果。`view.mjs` 单独布置横竖屏镜头和手势，`score.mjs` 在物理事件发生时加入节拍和音效。可用 `npm run promo:proof` 先导出分镜预览。
+- `npm run promo:portrait` 另存 1080 × 1920 竖屏片至 `release/`，只作手机宣传备用。执行 `npm run promo:kit` 后，`docs/promo.jpg` 用真实视频帧和成图生成。成品 `release/就差一爪-神游宣传包.zip` 包含按展示顺序编号的八项素材、封面、图标、竖屏片、总览和文案。打包时会逐项回读 ZIP 核对文件。
 - `npm run promo:check` 只检查本地文件，完整解码音画，检查尺寸、时长、体积、容器和封面图标。
 - `npm run promo:prepare` 读取已登录账号的草稿。对已有宣传逐项比对顺序和文件内容，只上传末尾缺少的内容，更新本地清单。它不会保存草稿或正式发布。发现远端有新内容或本地改了旧图时会停止，需人工合并后继续。
 - `npm run draft:check` 按当前作品的首次发布前草稿状态验收。比对详情字段、活动、宣传顺序和内容，并按 SHA-256 比对所有运行文件和封面。正式上线后需根据线上版本另行核验。
