@@ -15,7 +15,11 @@
     "solve": "node tools/solve.mjs",
     "proof": "node tools/proof.mjs",
     "offline": "node tools/offline.mjs",
-    "boards": "node tools/boards.mjs"
+    "boards": "node tools/boards.mjs",
+    "promo": "node tools/promo.mjs && node tools/gallery.mjs && npm run promo:check",
+    "promo:check": "node tools/media.mjs local",
+    "promo:prepare": "node tools/media.mjs prepare",
+    "draft:check": "node tools/media.mjs draft"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",

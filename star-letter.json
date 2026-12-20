@@ -38,5 +38,35 @@
         ]
       }
     }
-  }
+  },
+  "promoMedia": [
+    {
+      "type": "video",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797750611932-iubk1zanorzytbbe/trailer.mp4"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797750614429-wljnqlb2masqgbtx/01.jpg"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797750615371-xfpv29t9x8hqjltz/02.jpg"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797750616385-9vi0ykvtkecet4r4/03.jpg"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797750617309-r0m4ldglojjykq7u/04.jpg"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797770707558-9x0ip4w7xxcxim35/05.jpg"
+    },
+    {
+      "type": "image",
+      "url": "https://gz-vchar-pub.nosdn.127.net/677a2d76636861722d707562-b734/e4/1797770708975-7gpgrfq2bgqd9efk/06.jpg"
+    }
+  ]
 }

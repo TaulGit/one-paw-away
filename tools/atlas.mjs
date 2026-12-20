@@ -44,7 +44,9 @@ for (let i = 0; i < 4; i++) {
     88
   )
 }
-await source('icon').resize(640, 640).png().toFile('platform/icon.png')
+// Export the upload-ready icon as well as the much smaller web app favicon.
+const icon = await source('icon').resize(480, 480).png({ compressionLevel: 9 }).toFile('platform/icon.png')
+if (icon.size > 1024 * 1024) throw Error('Entry icon exceeds 1 MiB')
 await source('icon').resize(128).png().toFile('assets/icon.png')
 await source('wide').resize(1600, 900).jpeg({ quality: 93, mozjpeg: true }).toFile('platform/cover.jpg')
 await copyFile('art/font/OFL.txt', 'assets/OFL.txt')

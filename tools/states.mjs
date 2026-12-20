@@ -1,7 +1,27 @@
 import { Game } from './src/app.js'
 import { levels, quietLevels } from './src/levels.js'
 import { Flight, NineLeaps } from './src/session.js'
-import { trace } from './src/physics.js'
+import { record } from './src/progress.js'
+
+// These screenshots are built from the shipped flight paths and scoring rules.
+// Never seed a rank, send a score or depend on an authenticated profile.
+function fly(f, stopAtTurn = false) {
+  const [angle, turn, next] = f.level.move
+  f.fire(angle)
+  for (let t = 0; t < 1100 && !f.p.end; t++) {
+    if (f.phase === 'reach') f.grasp()
+    if (!f.p.used && f.p.tick === turn) {
+      if (stopAtTurn) {
+        f.begin()
+        f.aim(next)
+        return
+      }
+      f.fire(next)
+    }
+    f.update(1 / 120)
+  }
+  if (f.p.end !== 'win' || stopAtTurn) throw Error(f.level.name + ' failed to reach scene')
+}
 const scene = new URL(location.href).searchParams.get('scene')
 try {
   const game = new Game()
@@ -12,6 +32,36 @@ try {
   theme.textContent = '*,*:after,*:before{animation:none!important;transition:none!important}'
   document.head.appendChild(theme)
   game.platform.state = 'guest'
+  if (scene === 'album') {
+    for (const level of levels.slice(0, 16)) {
+      const f = new Flight(level)
+      fly(f)
+      record(game.profile, f)
+    }
+    const trial = new Flight(quietLevels[0])
+    fly(trial)
+    if (trial.p.grasp) game.profile.seals |= 1
+    game.renderMenu()
+    game.open('book')
+  }
+  if (scene === 'ninth' || scene === 'nineTotal') {
+    const run = new NineLeaps('2026-12-20')
+    game.run = run
+    while (run.results.length < 8) {
+      const f = new Flight(run.level, { practice: false })
+      fly(f)
+      if (!run.settle(f)) throw Error('Unable to score the daily route')
+    }
+    game.start(run.level)
+    fly(game.flight, scene === 'ninth')
+    game.paint.clear()
+    if (scene === 'nineTotal') {
+      if (!run.settle(game.flight)) throw Error('Missing final jump')
+      game.flight.settled = true
+      game.open('finish')
+    }
+    game.repaintHud()
+  }
   if (['map', 'story', 'book', 'continue', 'settings'].includes(scene)) {
     for (let i = 0; i < 18; i++) game.profile.records[i] = { stars: i % 2 ? 3 : 2 }
     game.renderMenu()

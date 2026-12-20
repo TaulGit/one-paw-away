@@ -78,11 +78,14 @@ star-letter dev --open
 star-letter status
 ```
 
-预览按钮由本机 CLI 提供。在预览页中选择本作品。项目根的 `star-letter.mock.ts` 仅用于预览，排行榜的模拟档由平台提供。保存草稿的命令如下。
+预览按钮由本机 CLI 提供。在预览页中选择本作品。项目根的 `star-letter.mock.ts` 仅用于预览，排行榜的模拟档由平台提供。维护现有作品时先核对活动和详情页素材，再保存草稿并校验远端文件。
 
 ```sh
-star-letter publish --draft
 star-letter game detail 1020487
+npm run promo:prepare
+star-letter check
+star-letter publish --draft
+npm run draft:check
 ```
 
 预览榜单规则放在 `platform/board.json`，能力声明在 `platform/capabilities.json`。首次创建衍生作品需要把榜单协议配置到自己的编号上，再用 `star-letter leaderboard board list` 核对。详见[平台接入和验收记录](docs/platform.md)。
@@ -119,4 +122,20 @@ npm run build
 
 ## 详情页宣传素材
 
-[21.8 秒玩法短片](promo/trailer.mp4)和 [转向](promo/01.jpg)、[云鼓](promo/02.jpg)、[传送](promo/03.jpg)、[轻爪](promo/04.jpg) 四张图均为 1024 × 556。先安装开发依赖，使用 Python 安装 imageio-ffmpeg 或将 FFMPEG 环境变量指向可执行文件。运行 `node tools/promo.mjs` 可从真实游戏轨迹、渲染代码和合成旋律重建整组媒体。详情页中短片排在第一位。
+首位是 [21.8 秒玩法短片](promo/trailer.mp4)。接下来依次展示 [转向](promo/01.jpg)、[云鼓](promo/02.jpg)、[传送](promo/03.jpg)、[轻爪](promo/04.jpg)、[手札](promo/05.jpg)和[每日九跳](promo/06.jpg)。[封面](platform/cover.jpg)和[图标](platform/icon.png)单独提供。游戏只加载 `dist/` 内的资源，宣传片不占玩家启动流量。
+
+在项目根目录运行以下命令。需要 Node、Python 3 和 Chrome 或 Chromium。非标准安装路径可设置 `CHROME_PATH`。如果已通过 `FFMPEG` 指定支持 H.264 和 AAC 的可执行文件，可以跳过 Python 依赖安装。
+
+```sh
+npm ci
+python -m pip install imageio-ffmpeg==0.6.0
+npm run promo
+```
+
+- `tools/promo.mjs` 用游戏的 `Flight` 和 `Painter` 按关卡的参考操作演示四次通关，生成短片、配乐和前四张宣传图。
+- `tools/gallery.mjs` 使用本机临时页面和 `tools/states.mjs` 的静态场景，重现前两幕手札、2026 年 12 月 20 日第九跳和结算。成绩由本地物理和计分程序计算，不读写线上玩家信息。
+- `npm run promo:check` 只检查本地文件，完整解码音画，检查尺寸、时长、体积、容器和封面图标。
+- `npm run promo:prepare` 读取已登录账号的草稿。对已有宣传逐项比对顺序和文件内容，只上传末尾缺少的内容，更新本地清单。它不会保存草稿或正式发布。发现远端有新内容或本地改了旧图时会停止，需人工合并后继续。
+- `npm run draft:check` 按当前作品的首次发布前草稿状态验收。比对详情字段、活动、宣传顺序和内容，并按 SHA-256 比对所有运行文件和封面。正式上线后需根据线上版本另行核验。
+
+保持 `promoMedia` 和其他信息一起写入 `star-letter.json`。0.1.59 版 CLI 没有自动回填宣传列表，单独提交宣传字段也可能清空编辑详情。不要在衍生项目中复用原作的游戏编号或素材地址。

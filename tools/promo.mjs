@@ -1,11 +1,11 @@
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
 import { Painter, spriteNames, paintSky } from '../src/paint.js'
 import { Flight } from '../src/session.js'
 import { levels, quietLevels } from '../src/levels.js'
-GlobalFonts.registerFromPath('art/font/MaShanZheng-Regular.ttf', 'Paw')
+if (!GlobalFonts.registerFromPath('art/font/MaShanZheng-Regular.ttf', 'Paw')) throw Error('Font missing')
 mkdirSync('promo', { recursive: true })
 const art = {}
 for (const name of [
@@ -229,5 +229,4 @@ execFileSync(
   { input: Buffer.from(music.buffer, 0, size * 4), windowsHide: true }
 )
 console.log(frame / fps)
-import { unlinkSync } from 'node:fs'
 unlinkSync('promo/frames.tmp.mp4')
